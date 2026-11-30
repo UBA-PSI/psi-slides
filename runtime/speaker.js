@@ -549,7 +549,9 @@ function measureNotes() {
 // A bold or an emphasis reads as one, and its markers come back with the
 // field. Each run remembers where its own text starts in the field, the
 // markers outside it, so the double-click's caret lands as it did.
-const NOTES_INLINE = /\*\*(?=\S)([\s\S]+?)\*\*|__(?=\S)([\s\S]+?)__|\*(?=[^\s*])([^*]+?)\*/g;
+// A code span is taken whole first, so a star inside it (`node *p;`) never
+// opens an emphasis that a second code span would close.
+const NOTES_INLINE = /(`[^`\n]+`)|\*\*(?=\S)([\s\S]+?)\*\*|__(?=\S)([\s\S]+?)__|\*(?=[^\s*])([^*]+?)\*/g;
 function notesInline(p, text, base) {
   const run = (tag, s, from) => {
     const el = document.createElement(tag);
@@ -561,8 +563,9 @@ function notesInline(p, text, base) {
   NOTES_INLINE.lastIndex = 0;
   for (let m; (m = NOTES_INLINE.exec(text)); at = m.index + m[0].length) {
     if (m.index > at) run('span', text.slice(at, m.index), at);
-    const em = m[3] != null;
-    run(em ? 'em' : 'strong', em ? m[3] : (m[1] != null ? m[1] : m[2]), m.index + (em ? 1 : 2));
+    if (m[1] != null) { run('span', m[1], m.index); continue; }
+    const em = m[4] != null;
+    run(em ? 'em' : 'strong', em ? m[4] : (m[2] != null ? m[2] : m[3]), m.index + (em ? 1 : 2));
   }
   if (at < text.length) run('span', text.slice(at), at);
 }
