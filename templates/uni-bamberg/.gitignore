@@ -1,0 +1,11 @@
+# Die vier Ansichten und ihre PDFs werden aus source.md gebaut.
+print.html
+print-notes.html
+audience.html
+speaker.html
+*.pdf
+squint.txt
+frames/
+# Das Logo der Universität darf nicht mit psi-slides weitergegeben werden.
+# Jede und jeder legt es selbst hierher (README.md).
+assets/logo-uni-bamberg.*

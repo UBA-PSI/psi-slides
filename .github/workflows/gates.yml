@@ -41,7 +41,7 @@ jobs:
       # The same invocation pages.yml and release.yml use, so a branch cannot
       # go green here and red there.
       - name: Lint the lectures
-        run: node lint.js lectures/ docs/site/example/source.md docs/artifact/figure-rules/source.md
+        run: node lint.js lectures/ templates/ docs/site/example/source.md docs/artifact/figure-rules/source.md
 
       # The compiler gates: build-versus-linter agreement over the refusal
       # fixtures, the constructs the grammar must still accept, every corpus
