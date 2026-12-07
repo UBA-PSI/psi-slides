@@ -797,6 +797,19 @@ body[data-blocks=left] .math-display .katex-display > .katex,
   margin-bottom: 1.4rem;
   order: -1;
 }
+/* When the build could measure the picture it says so in --art-ratio, and
+   paper shows the whole of it: the box takes the picture's proportions, so
+   cover and contain are the same thing and nothing is cut. Its size is an
+   area, about 36 square centimetres whatever the shape - a square seal is
+   6cm, a 3:1 logo with its wordmark 10.4cm by 3.5cm, a 16:9 photograph 8cm
+   by 4.5cm. A height cap alone let a wide logo run the whole measure; on
+   paper the cover is a masthead, and its picture sits over the title the
+   way a letterhead's does. */
+.chunk-title .cover-art[style*="--art-ratio"] {
+  width: min(100%, calc(6cm * sqrt(var(--art-ratio))));
+  aspect-ratio: var(--art-ratio);
+  background-repeat: no-repeat;
+}
 /* A divider's picture is emitted inside its <section class="column">, not
    inside a .chunk, so a selector scoped to .chunk left it with no height and
    no background-size - the author wrote a picture for the part opener and

@@ -2174,7 +2174,12 @@ function focusCamera(instant = false) {
     // A chunk with a dock is framed as a whole: a band takes a grid row of
     // its own, so the content box sits above (or below) the slide's middle
     // by design, and centring it pushed the band off the bottom edge.
-    const fitEl = entry.el.hasAttribute('data-dock') || entry.el.hasAttribute('data-has-panel') ? null : entry.el.querySelector('.chunk-content');
+    // The above cover is the same case: the picture is the first row of a
+    // slide-high grid and the words the second, so centring the words put
+    // the picture's top 128 px over the ceiling (a logo, measured at
+    // 1600x900 with cover-ratio: 30).
+    const fitEl = entry.el.hasAttribute('data-dock') || entry.el.hasAttribute('data-has-panel')
+      || entry.el.dataset.cover === 'above' ? null : entry.el.querySelector('.chunk-content');
     const fit = fitEl ? getOffset(fitEl, stage) : { top, height };
     // The .middle class on the chunk. The box above is the one the reveals will
     // fill, and it is dead-centred already - measured on a keynote, every

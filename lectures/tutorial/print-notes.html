@@ -530,6 +530,11 @@ body[data-blocks=left] .math-display .katex-display > .katex,
   margin-bottom: 1.4rem;
   order: -1;
 }
+.chunk-title .cover-art[style*="--art-ratio"] {
+  width: min(100%, calc(6cm * sqrt(var(--art-ratio))));
+  aspect-ratio: var(--art-ratio);
+  background-repeat: no-repeat;
+}
 :is(.chunk, .column) > .chunk-backdrop {
   width: 100%;
   aspect-ratio: 16 / 7;

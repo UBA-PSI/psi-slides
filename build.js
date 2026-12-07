@@ -8927,12 +8927,33 @@ function renderCoverArt(cover, bodyHtml = '') {
       err.userFacing = true;
       throw err;
     }
+    // The picture's own proportions, so paper can show the whole of it.
+    // The projection crops it into a track (background-size: cover) and
+    // that is its composition; a page has no track, and a 16:6 banner over
+    // a square seal blew the seal up to the full measure and cut off its top
+    // and bottom. Unmeasurable (a remote URL, an unreadable header): no
+    // property, and print keeps the banner.
+    const ratio = coverArtRatio(cover.image);
+    const ratioCss = ratio ? `;--art-ratio:${ratio}` : '';
     return {
-      html: `<div class="cover-art" style="background-image:url(&quot;${escapeHtml(url)}&quot;)" aria-hidden="true"></div>`,
+      html: `<div class="cover-art" style="background-image:url(&quot;${escapeHtml(url)}&quot;)${ratioCss}" aria-hidden="true"></div>`,
       scrim: null,
     };
   }
   return { html: '', scrim: null };
+}
+
+// Width over height of a cover picture, as a CSS number, or null when it
+// cannot be read off the file. Resolved the way resolveAssetUrl resolves
+// it, which has already run and refused anything outside the asset root.
+function coverArtRatio(ref) {
+  const raw = String(ref || '').trim();
+  if (!raw || /^(?:https?:|data:|\/\/|\/)/i.test(raw) || !currentSourceDir) return null;
+  const isShorthand = !/[\\/]/.test(raw) && !/\.[a-z0-9]+$/i.test(raw);
+  const rel = isShorthand ? resolveFigId(raw) : raw;
+  if (!rel) return null;
+  const hOverW = dgAspect(path.resolve(currentSourceDir, rel));
+  return hOverW > 0 ? (1 / hOverW).toFixed(4) : null;
 }
 
 // Chunk headings carry inline Markdown, most usefully code spans: a heading

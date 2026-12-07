@@ -9399,7 +9399,7 @@ return { VIEWS, REQUIRES, REACH, WHEN, CONTEXTS, GROUPS, COMMANDS, START_MENU, c
 </script>
 <script>
 const LECTURE_TITLE = "Animated Infographics";
-const BUILD_STAMP = "38b0cbab78aa";
+const BUILD_STAMP = "577daf586fc3";
 const VIEW_DEFAULTS = {"theme":"dark","collapse":"none","autoFit":"full"};
 const LINK_QR = {};
 const SOUFFLEUSE = null;
@@ -11076,7 +11076,8 @@ function focusCamera(instant = false) {
     ty = vp.height / 2 - (bo.top + bo.height / 2);
   } else {
     tx = vp.width / 2 - (left + width / 2);
-    const fitEl = entry.el.hasAttribute('data-dock') || entry.el.hasAttribute('data-has-panel') ? null : entry.el.querySelector('.chunk-content');
+    const fitEl = entry.el.hasAttribute('data-dock') || entry.el.hasAttribute('data-has-panel')
+      || entry.el.dataset.cover === 'above' ? null : entry.el.querySelector('.chunk-content');
     const fit = fitEl ? getOffset(fitEl, stage) : { top, height };
     const shownFit = (fitEl && entry.el.hasAttribute('data-middle')) ? paintedSpan(fitEl) : null;
     if (shownFit && shownFit.height <= vp.height) {
@@ -14218,7 +14219,7 @@ function measureNotes() {
     }
   }
 }
-const NOTES_INLINE = /\*\*(?=\S)([\s\S]+?)\*\*|__(?=\S)([\s\S]+?)__|\*(?=[^\s*])([^*]+?)\*/g;
+const NOTES_INLINE = /(`[^`\n]+`)|\*\*(?=\S)([\s\S]+?)\*\*|__(?=\S)([\s\S]+?)__|\*(?=[^\s*])([^*]+?)\*/g;
 function notesInline(p, text, base) {
   const run = (tag, s, from) => {
     const el = document.createElement(tag);
@@ -14230,8 +14231,9 @@ function notesInline(p, text, base) {
   NOTES_INLINE.lastIndex = 0;
   for (let m; (m = NOTES_INLINE.exec(text)); at = m.index + m[0].length) {
     if (m.index > at) run('span', text.slice(at, m.index), at);
-    const em = m[3] != null;
-    run(em ? 'em' : 'strong', em ? m[3] : (m[1] != null ? m[1] : m[2]), m.index + (em ? 1 : 2));
+    if (m[1] != null) { run('span', m[1], m.index); continue; }
+    const em = m[4] != null;
+    run(em ? 'em' : 'strong', em ? m[4] : (m[2] != null ? m[2] : m[3]), m.index + (em ? 1 : 2));
   }
   if (at < text.length) run('span', text.slice(at), at);
 }
