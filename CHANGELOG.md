@@ -7,12 +7,32 @@ from building the same way is a major version.
 
 ## [Unreleased]
 
+## [2.4.0]
+
+### Added
+
+- **A lecture template for the Universität Bamberg**, `templates/uni-bamberg/`: a short German deck to start from, with a cover, an agenda, three parts with one typical slide each and a closing slide. The university's logo is not included and may not be redistributed; the template's README says where staff get it and how to put it on the cover as an SVG, and its `.gitignore` keeps the logo and the built views out of a repository.
+
 ### Fixed
 
+- **A cover picture prints whole.** On paper the `cover-image` of a `split`, `beside` or `above` cover was a banner across the measure at 16:6 that cropped the picture to fit, so a square university seal came out enlarged to the full width with its top and bottom cut off. The build now reads the picture's proportions, and the printed box takes them at about 36 square centimetres: a square seal is 6 cm, a 3:1 logo with its wordmark 10.4 × 3.5 cm, a 16:9 photograph 8 × 4.5 cm. A picture the build cannot measure, such as a remote address, prints as before.
+- **`cover: above` stands inside the frame.** The projection centred the cover's words, which sit in the lower row of a slide-high grid, so the slide was lifted and the top of its picture went over the upper edge – 128 px for a logo at `cover-ratio: 30` on a 1600 × 900 window. The camera now frames the whole slide, as it already did for a slide with a dock or a panel.
+- **An address alone in the cover's foot is centred under a centred cover.** Under `cover: above` and `cover: stack` a `contact:` without a `notice:` stood flush left under centred type.
+- **An SVG with only a `viewBox` is drawn in an `::: overlay` card.** A card is as wide as its words, and such a picture has no width of its own, so a logo in a card came out 0 × 0 and the card was an empty box, with no word from the build or the linter. The card now takes its width word (`narrow` 19em, `standard` 29em, `wide` 42em) and the picture fills it. An SVG that writes its own `width` keeps it.
+- **Unicode superscripts and subscripts are set in the lecture's own face.** The bundled fonts carry ¹ ² ³ and nothing else of U+2070–209F, so in `10¹⁰` the second digit came from another font – on a Mac an old-style figure hanging below the first. Runs of these characters in prose are now set as `<sup>` and `<sub>` around ordinary digits and letters, in every view; code, formulas and figures are untouched.
+- **A `*` inside a code span no longer opens italics in a read-only cockpit note.**
 - **A wide table no longer pushes the reading view sideways on a phone.** A Markdown table wider than the column, such as a letter-by-letter table of fourteen columns at 390 px, made the whole page of `print.html` and `print-notes.html` scroll sideways, prose included. On screen the table now scrolls inside its own box. A table that fits looks as before at any width, and paper and the PDF are unchanged. A `<div style="overflow-x: auto">` around a table is no longer needed.
 - **The labels of a `bars` chart stay legible in the reading view on a phone.** A 26-bar histogram filled the 345 px column with its axis letters and caption at 8 px. Where a bar chart is drawn so small that its smallest free text falls under 11 px, those texts now grow to 11 px; the bars and the chart's shape stay as drawn. Wider windows, the slides, paper and the PDF are unchanged.
 - **Inline code that opens a list item inside bold is no longer indented.** `- **`-z execstack`** …` rendered the code span with the leading-space treatment of a span in running text, so the item's code started a few pixels right of the other items'. The opener check now looks through `<strong>`, `<em>`, `<b>` and `<i>` around the span.
 - **auto-fit sizes a masthead cover with a lede and a masthead closing slide with a body to the screen.** Under `auto-fit: true` and under `shrink` alike, both came out at the smallest zoom, 0.6, while the slide after the cover stood at 1.75. The lede field takes the room between the title and the credits, and the closing body is pinned to the foot of the slide, so the fit read either slide as the full height of the frame at every type size. The fit now measures the lede by its words and leaves the closing body out of the height it fits, as it already did for the cover's credits. On a real lecture at 1920×1080 the cover now comes out at 1.6 and the closing slide at 2.2 under full; under shrink both keep the lecturer's zoom.
+
+### Security
+
+- **The live views' watch socket runs on `ws` 8.23.1.** 8.22.0 answered pings without bound, a memory-exhaustion denial of service against the process `--watch` and `--present` keep running (fixed in 8.23.0).
+- **The engine's `engines` field asks for Node 22.23.5 or newer**, the November security release: among its fixes are seven rated high in `http2`, `tls` and `http`. `--serve` is an HTTP server and the prompter talks TLS to OpenRouter; npm warns on an older Node and still installs.
+- **The desktop builder runs on Electron 44.11.6**, which bundles Node 24.22.3 (a security release) and upstream Chromium and V8 fixes, and closes a hole that matters to the app's PDF export: requests a Web Worker made to `file://` bypassed `protocol.handle()`, the handler the export confines a page to the lecture's folder with (fixed in 44.11.5). 2.3.0 shipped Electron 44.10.0.
+- **The PDF export and the probes use Playwright 1.65.1 with Chromium 159.** Chromium 156 is affected by CVE-2026-125350, exploited in the wild, and Chromium before 155 on macOS by a GPU sandbox escape (CVE-2026-106378).
+- **Build tooling only:** `cross-spawn` 7.1.2 (command injection on Windows) and `glob` 13.0.7 in the engine's development dependencies; `cross-spawn` 7.1.2 in the desktop app's packaging. Still open and in tooling only, none of it shipped: `glob` and `minimatch` under `c8` (coverage), whose fix is a downgrade of `c8`, and `tar` 7 and the `glob` / `minimatch` chain under `electron-builder`, whose fixes are a major version not yet past npm's minimum package age here.
 
 ## [2.3.0]
 
@@ -5161,7 +5181,8 @@ Read [When *not* to use this](README.md#when-not-to-use-this) and
 [the comparison](docs/comparison.md) before committing a semester to it.
 There is no test suite, one author, and the format is still moving.
 
-[Unreleased]: https://github.com/UBA-PSI/psi-slides/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/UBA-PSI/psi-slides/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/UBA-PSI/psi-slides/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/UBA-PSI/psi-slides/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/UBA-PSI/psi-slides/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/UBA-PSI/psi-slides/compare/v2.0.0...v2.1.0
