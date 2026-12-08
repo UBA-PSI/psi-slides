@@ -21,7 +21,8 @@ weitergegeben werden, deshalb holt es sich jede und jeder selbst. Am besten
 als SVG: Es bleibt in jeder Größe scharf und wird beim Bauen als Vektor in
 die Ansichten eingebettet. Ein PNG geht auch.
 
-TODO: Bezugsquelle des Logos für Beschäftigte der Universität.
+Beschäftigte finden das Logo im Intranet, im Kurs „Corporate Design“ der
+Universität Bamberg.
 
 Die Website der Universität eignet sich nicht als Quelle: Dort gibt es das
 Logo nur als weißes PNG mit 352×116 Pixeln für den dunklen Seitenkopf, auf
