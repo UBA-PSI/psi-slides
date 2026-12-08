@@ -19,6 +19,11 @@ name: Browser suite
 on:
   workflow_dispatch:
 
+# Read the tree and nothing else. The repository's default token is read-only
+# since 2.4.0; saying it here keeps this job read-only if that default moves.
+permissions:
+  contents: read
+
 concurrency:
   group: browser-${{ github.ref }}
   cancel-in-progress: true

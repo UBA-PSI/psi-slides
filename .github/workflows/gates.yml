@@ -22,6 +22,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read the tree and nothing else. The repository's default token is read-only
+# since 2.4.0; saying it here keeps this job read-only if that default moves.
+permissions:
+  contents: read
+
 # A second push to the same branch makes the first one's answer uninteresting.
 concurrency:
   group: gates-${{ github.ref }}

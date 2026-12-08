@@ -22,9 +22,9 @@
   },
   "devDependencies": {
     "dotenv-cli": "^8.0.0",
-    "electron": "^44.11.6",
+    "electron": "^44.12.0",
     "electron-builder": "^26.0.0",
-    "playwright-core": "^1.65.1"
+    "playwright-core": "^1.65.2"
   },
   "build": {
     "appId": "de.uni-bamberg.psi.slides-builder",
