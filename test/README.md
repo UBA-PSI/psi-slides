@@ -7,7 +7,7 @@ Two suites, split by one question: **can this be decided without a browser?**
   hand-mirrored list one file keeps of another's. Twenty-seven gates, about three seconds,
   no browser and no `npm install`. Run by `gates.yml` on push and pull
   request.
-- **`test/`** – the things that only break in a built page. 60 specs, about 2,120
+- **`test/`** – the things that only break in a built page. 63 specs, about 2,120
   assertions, about four minutes on a twelve-core machine with six specs at a
   time (about eleven minutes one at a time). Three of them, `souffleuse`,
   `live-trust` and `watch-resume`, start an engine of their own beside their
@@ -270,7 +270,7 @@ so a bare `requestFullscreen` there is granted and measures nothing.
 `annotation` (the note typed with `N` fills the frame, sized from its text, with
 a QR code for an address, and in the cockpit fills the stage rather than the
 window), `touch-rail`, `math-focus`, `block-align`, `code-fit`, `auto-fit`, `camera-fit`,
-`side-anchor`, `cards`, `dock`, `bleed`, `beats-nested`, `beats-footnote`,
+`side-anchor`, `cover-logo`, `cards`, `dock`, `bleed`, `beats-nested`, `beats-footnote`,
 `squint`, `text-select` (what a pointer gesture means while Alt is held).
 
 **The editor** – the `editor-*` specs: its gestures, its panel, and the
@@ -397,7 +397,7 @@ is fine. **They assert the property and never a coordinate.**
 context the bar is not in the document and a measurement of it reports no
 overlaps among no buttons.
 
-### The twenty-eight specs that build a deck of their own
+### The twenty-nine specs that build a deck of their own
 
 Four different reasons, and the last is the one to remember.
 
@@ -476,7 +476,10 @@ lives on the first slide and its first beat of a page load, so the spec needs
 a first slide with a second beat, and it runs `--frames` on the deck, which no
 spec may do to a tracked lecture), `math-focus` (no lecture has
 a two-row display formula), `side-anchor` (nothing writes `::: side {.middle}`
-yet) and `beats-nested` (no lecture puts a `---` inside a pane, a card row or an
+yet), `cover-logo` (no lecture carries a logo, and none may – the one that
+prompted it cannot be redistributed; it puts a viewBox-only 3:1 vector on a
+`cover: above` with a lone `contact:`, in a `.narrow` overlay card and beside
+a sized twin, and reads the printed cover's box back as a ratio and an area) and `beats-nested` (no lecture puts a `---` inside a pane, a card row or an
 overlay yet, and the assertion is a six-beat *sequence* mixing nested and
 top-level markers, which only a deck written for it has) and `dock` (no lecture
 writes a `::: dock`, and the claims are geometry: the column and the text share

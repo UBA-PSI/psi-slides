@@ -2608,11 +2608,13 @@ body[data-mode=dark] .chunk[data-cover=panel] {
    the card was an empty padding box. The picture takes the card's width
    word instead. The viewBox cannot be the width: its units are arbitrary,
    and a figure drawn on 0 0 100 50 would be 100 px. A vector that writes
-   its own width keeps it. */
-.overlay-card.ov-w-narrow   svg[id^="psiINT-fig-"]:not([width]) { width: 19em; }
-.overlay-card.ov-w-standard svg[id^="psiINT-fig-"]:not([width]) { width: 29em; }
-.overlay-card.ov-w-wide     svg[id^="psiINT-fig-"]:not([width]) { width: 42em; }
-.overlay-card svg[id^="psiINT-fig-"]:not([width]) { display: block; max-width: 100%; height: auto; }
+   its own width keeps it. The card takes the width, in its own em, and
+   the picture fills it: an em on the svg would be its paragraph's, which
+   is not the size the width word is written in. */
+.overlay-card.ov-w-narrow:has(svg[id^="psiINT-fig-"]:not([width]))   { width: 19em; }
+.overlay-card.ov-w-standard:has(svg[id^="psiINT-fig-"]:not([width])) { width: 29em; }
+.overlay-card.ov-w-wide:has(svg[id^="psiINT-fig-"]:not([width]))     { width: 42em; }
+.overlay-card svg[id^="psiINT-fig-"]:not([width]) { display: block; width: 100%; height: auto; }
 .overlay-card.ov-w-wide, .overlay-card.ov-w-full { grid-column: 1 / -1; }
 .overlay-card.ov-w-wide.ov-top-right,
 .overlay-card.ov-w-wide.ov-right,

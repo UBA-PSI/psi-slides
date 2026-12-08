@@ -55,6 +55,7 @@ const SPECS = [
   './block-align.mjs',
   './code-fit.mjs',
   './side-anchor.mjs',
+  './cover-logo.mjs',
   './cards.mjs',
   './beats-nested.mjs',
   './beats-footnote.mjs',
