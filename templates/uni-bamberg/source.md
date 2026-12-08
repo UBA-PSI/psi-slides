@@ -3,6 +3,7 @@ title: Titel der Vorlesung
 subtitle: Untertitel oder Thema der Sitzung
 presenter: Prof. Dr. Vorname Nachname
 affiliation: Lehrstuhl für …, Otto-Friedrich-Universität Bamberg
+contact: vorname.nachname@uni-bamberg.de
 lang: de
 theme: light-blue
 section: rule

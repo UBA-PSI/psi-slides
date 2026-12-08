@@ -794,6 +794,7 @@ body.aside-panned .chunk.active .marginalia { cursor: zoom-out; }
   color: var(--ink-soft);
 }
 .chunk-title .title-notice { font-style: italic; }
+.chunk:is([data-cover=above], [data-cover=stack]) .title-foot { justify-content: center; }
 .chunk-title [data-caps] { letter-spacing: 0.055em; }
 body[data-title-caps=on] .chunk-title .title-presenter,
 body[data-title-caps=on] .chunk-title .title-affiliation,
@@ -1296,6 +1297,10 @@ body[data-mode=dark] .chunk[data-cover=panel] {
 .overlay-card.ov-w-standard { max-width: 29em; }
 .overlay-card.ov-w-wide     { max-width: 42em; }
 .overlay-card.ov-w-full     { max-width: none; justify-self: stretch; }
+.overlay-card.ov-w-narrow   svg[id^="psiINT-fig-"]:not([width]) { width: 19em; }
+.overlay-card.ov-w-standard svg[id^="psiINT-fig-"]:not([width]) { width: 29em; }
+.overlay-card.ov-w-wide     svg[id^="psiINT-fig-"]:not([width]) { width: 42em; }
+.overlay-card svg[id^="psiINT-fig-"]:not([width]) { display: block; max-width: 100%; height: auto; }
 .overlay-card.ov-w-wide, .overlay-card.ov-w-full { grid-column: 1 / -1; }
 .overlay-card.ov-w-wide.ov-top-right,
 .overlay-card.ov-w-wide.ov-right,

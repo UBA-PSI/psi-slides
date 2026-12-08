@@ -1623,6 +1623,9 @@ body.aside-panned .chunk.active .marginalia { cursor: zoom-out; }
    that costs no colour and no weight - both of which are already carrying
    something else on this slide. */
 .chunk-title .title-notice { font-style: italic; }
+/* The two compositions that centre their type centre the foot too: with an
+   address alone, space-between put it flush left under a centred block. */
+.chunk:is([data-cover=above], [data-cover=stack]) .title-foot { justify-content: center; }
 /* Capitals at the tracking of lowercase read as one jammed word. The
    attribute is written by the renderer for any slot already in capitals, so
    this reaches the line an author typed that way as much as the line
@@ -2600,6 +2603,16 @@ body[data-mode=dark] .chunk[data-cover=panel] {
 .overlay-card.ov-w-standard { max-width: 29em; }
 .overlay-card.ov-w-wide     { max-width: 42em; }
 .overlay-card.ov-w-full     { max-width: none; justify-self: stretch; }
+/* A card is as wide as its words, and an inlined SVG that names only a
+   viewBox has no width of its own - so a logo in a card measured 0 x 0 and
+   the card was an empty padding box. The picture takes the card's width
+   word instead. The viewBox cannot be the width: its units are arbitrary,
+   and a figure drawn on 0 0 100 50 would be 100 px. A vector that writes
+   its own width keeps it. */
+.overlay-card.ov-w-narrow   svg[id^="psiINT-fig-"]:not([width]) { width: 19em; }
+.overlay-card.ov-w-standard svg[id^="psiINT-fig-"]:not([width]) { width: 29em; }
+.overlay-card.ov-w-wide     svg[id^="psiINT-fig-"]:not([width]) { width: 42em; }
+.overlay-card svg[id^="psiINT-fig-"]:not([width]) { display: block; max-width: 100%; height: auto; }
 .overlay-card.ov-w-wide, .overlay-card.ov-w-full { grid-column: 1 / -1; }
 .overlay-card.ov-w-wide.ov-top-right,
 .overlay-card.ov-w-wide.ov-right,
