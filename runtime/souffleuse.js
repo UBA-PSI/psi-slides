@@ -336,11 +336,29 @@ if (SOUFFLEUSE && window.psiWatch) {
   // written to directly.
   let souffEarWhy = null;    // the recogniser: denied, no microphone, stalled
   let souffSideWhy = null;   // the sidecar: no key, unreachable, five failures
+  let souffQuietSaid = null;  // the quiet sentence last put up (souffPaintBadge)
+  let souffQuietTimer = null; // running while it is still up
+  let souffFadeOut = null;    // the fade's own 600 ms
   function souffSetBadge(msg) {
     if (!souffBadgeEl) return;
+    souffBadgeEl.classList.remove('fading');
+    if (souffFadeOut) { clearTimeout(souffFadeOut); souffFadeOut = null; }
     if (!msg) { souffBadgeEl.hidden = true; souffBadgeEl.innerHTML = ''; return; }
     souffBadgeEl.innerHTML = 'PROMPTER<span> &middot; ' + escText(msg) + '</span>';
     souffBadgeEl.hidden = false;
+  }
+  // The quiet state is said, and then it goes. Server recognition is a fact
+  // about the whole session, not something to act on, and a badge that
+  // stands for the rest of the talk is one the lecturer stops reading and
+  // still has to look past. The switch's title keeps it ("through Google").
+  // Said again only when its sentence changes - the downloading pack - or
+  // after the switch has been off.
+  const SOUFF_QUIET_MS = 6000;
+  function souffQuietDone() {
+    souffQuietTimer = null;
+    if (souffEarWhy || souffSideWhy || !souffBadgeEl) return;
+    souffBadgeEl.classList.add('fading');
+    souffFadeOut = setTimeout(() => { souffFadeOut = null; souffSetBadge(null); }, 600);
   }
   // A recogniser running through Google rather than on this machine is a
   // fact about the whole session and the quietest of the degraded states,
@@ -355,7 +373,21 @@ if (SOUFFLEUSE && window.psiWatch) {
         ? 'server speech recognition – fetching the ' + souffAsked + ' model, press again later'
         : 'server speech recognition';
     }
-    souffSetBadge(souffEarWhy || souffSideWhy || ear);
+    const loud = souffEarWhy || souffSideWhy;
+    if (!ear) {
+      souffQuietSaid = null;
+      if (souffQuietTimer) { clearTimeout(souffQuietTimer); souffQuietTimer = null; }
+    } else if (ear !== souffQuietSaid) {
+      souffQuietSaid = ear;
+      if (souffQuietTimer) clearTimeout(souffQuietTimer);
+      souffQuietTimer = setTimeout(souffQuietDone, SOUFF_QUIET_MS);
+    }
+    if (loud) { souffSetBadge(loud); return; }
+    // A repaint while the quiet sentence is fading leaves the fade alone.
+    if (ear && !souffQuietTimer) { if (!souffFadeOut) souffSetBadge(null); return; }
+    if (ear && souffBadgeEl && !souffBadgeEl.hidden
+        && souffBadgeEl.textContent.endsWith(ear)) return;
+    souffSetBadge(ear);
   }
   function souffPaint() {
     if (!souffBtn) return;

@@ -4539,9 +4539,6 @@ body:not([data-view=speaker]).blanked #psiINT-stage { opacity: 0; }
   pointer-events: none;
 }
 .cmd-badge.hidden { display: none; }
-/* The speaker footer already owns the bottom edge; clear it rather than
-   sitting on top of the push indicator and the hotkey legend. */
-body[data-view=speaker] .cmd-badge { bottom: 3.4rem; }
 .cmd-badge span { font-weight: 400; opacity: 0.72; }
 /* The badge lets the pointer through; its two buttons take it back. */
 .cmd-badge .demo-btn {
@@ -4561,7 +4558,6 @@ body[data-view=speaker] .cmd-badge { bottom: 3.4rem; }
 .cmd-badge .demo-btn[hidden] { display: none; }
 /* Both up at once: the demo is still running behind a blanked projection. */
 body.blanked #psiINT-demo-badge { bottom: 3.1rem; }
-body[data-view=speaker].blanked #psiINT-demo-badge { bottom: 5.3rem; }
 
 /* The fullscreen hint (W, from the other window). Not a .cmd-badge: a badge
    reports, and this one is a control the lecturer has to be able to hit. It

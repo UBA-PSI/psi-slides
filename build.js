@@ -10903,9 +10903,13 @@ function renderSpeaker(lecture, opts = {}) {
   const souffleuseKbd = souffSettings
     ? ' &nbsp; <kbd>Shift</kbd>-<kbd>S</kbd> prompter'
     : '';
+  // The badge stands in the footer's status slot with BLANK and DEMO; the
+  // history panel floats.
+  const souffleuseBadge = souffSettings
+    ? '<div id="psiINT-souffleuse-badge" class="cmd-badge" role="status" hidden></div>'
+    : '';
   const souffleuseChrome = souffSettings
-    ? `\n<div id="psiINT-souffleuse-badge" class="cmd-badge" role="status" hidden></div>
-<div id="psiINT-souffleuse-log" hidden aria-label="What the prompter has said">
+    ? `\n<div id="psiINT-souffleuse-log" hidden aria-label="What the prompter has said">
   <header>what the prompter has said<button class="souffleuse-x" type="button" aria-label="close">&times;</button></header>
   <ol id="psiINT-souffleuse-log-list"></ol>
   <footer>
@@ -11004,7 +11008,7 @@ ${columnsHtml}
   <button id="psiINT-export-annot-btn" type="button" title="Copy live annotations as &gt; annot: Markdown (Shift-E)">export notes</button>
   <button id="psiINT-speaker-help-btn" type="button" title="Keyboard and mouse reference (?)">? help</button>
   <span id="psiINT-slug">${escapeHtml(slug)}</span>
-  <span class="spacer"></span>
+  <span id="psiINT-footer-status" class="spacer">${BLANK_BADGE_HTML}${DEMO_BADGE_HTML}${souffleuseBadge}</span>
   <span class="kbd-hint"><kbd>V</kbd> freeze &nbsp; <kbd>B</kbd> blank &nbsp; <kbd>W</kbd> full &nbsp; <kbd>D</kbd> demo &nbsp; <kbd>N</kbd> annot &nbsp; <kbd>Shift</kbd>-<kbd>N</kbd> notes &nbsp; <kbd>Shift</kbd>-<kbd>E</kbd> export${souffleuseKbd}</span>
 </footer>
 <div id="psiINT-note-templates">
@@ -11017,9 +11021,7 @@ ${renderHelpOverlay('speaker', !!editorPayload(frontmatter, columnsHtml, 'speake
 ${OVERVIEW_BADGE_HTML}
 ${SEARCH_PANEL_HTML}
 ${GOTO_PROMPT_HTML}
-${BLANK_BADGE_HTML}
 ${FULLSCREEN_HINT_HTML}
-${DEMO_BADGE_HTML}
 ${LINK_OVERLAY_HTML}
 ${renderTocNav(columns, S)}
 ${absentViewsScript(opts.absentViews)}<script>

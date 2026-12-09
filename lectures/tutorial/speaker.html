@@ -2187,7 +2187,6 @@ body:not([data-view=speaker]).blanked #psiINT-stage { opacity: 0; }
   pointer-events: none;
 }
 .cmd-badge.hidden { display: none; }
-body[data-view=speaker] .cmd-badge { bottom: 3.4rem; }
 .cmd-badge span { font-weight: 400; opacity: 0.72; }
 .cmd-badge .demo-btn {
   pointer-events: auto;
@@ -2205,7 +2204,6 @@ body[data-view=speaker] .cmd-badge { bottom: 3.4rem; }
 .cmd-badge .demo-btn:hover { border-color: oklch(0.97 0 0 / 0.8); }
 .cmd-badge .demo-btn[hidden] { display: none; }
 body.blanked #psiINT-demo-badge { bottom: 3.1rem; }
-body[data-view=speaker].blanked #psiINT-demo-badge { bottom: 5.3rem; }
 #psiINT-fullscreen-hint {
   position: fixed;
   bottom: 12px; right: 12px;
@@ -3605,7 +3603,17 @@ body.preview-resizing #psiINT-preview-resizer::after { opacity: 1; }
 #psiINT-speaker-footer #psiINT-freeze-btn.no-peer { color: var(--ink-soft); }
 #psiINT-speaker-footer #psiINT-slug { color: var(--ink-soft); font-style: italic; }
 #psiINT-speaker-footer .spacer { flex: 1; }
-#psiINT-speaker-footer .kbd-hint { font-size: 10px; opacity: 0.7; }
+#psiINT-speaker-footer .kbd-hint { font-size: 10px; opacity: 0.7; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#psiINT-speaker-footer #psiINT-footer-status {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+#psiINT-speaker-footer .cmd-badge { position: static; transform: none; flex: none; white-space: nowrap; padding: 0.22rem 0.75rem; }
+#psiINT-speaker-footer > button { flex-shrink: 0; white-space: nowrap; }
 #psiINT-speaker-footer kbd { padding: 0 3px; border: 1px solid var(--rule); background: oklch(0.96 0 0); color: var(--ink); font-family: var(--mono-font); font-size: 9px; }
 #psiINT-speaker-footer #psiINT-export-annot-btn,
 #psiINT-speaker-footer #psiINT-preview-orient-btn,
@@ -6206,7 +6214,7 @@ by using it.</p>
   <button id="psiINT-export-annot-btn" type="button" title="Copy live annotations as &gt; annot: Markdown (Shift-E)">export notes</button>
   <button id="psiINT-speaker-help-btn" type="button" title="Keyboard and mouse reference (?)">? help</button>
   <span id="psiINT-slug">tutorial</span>
-  <span class="spacer"></span>
+  <span id="psiINT-footer-status" class="spacer"><div id="psiINT-blank-badge" class="cmd-badge hidden" role="status">BLANK<span> &middot; hit B to toggle</span></div><div id="psiINT-demo-badge" class="cmd-badge hidden" role="status">DEMO<span> &middot; hit D to pause it</span><button type="button" class="demo-btn" data-demo="switch" title="pick another window (Shift-D)">other window</button><button type="button" class="demo-btn" data-demo="end" title="stop the capture">end</button></div></span>
   <span class="kbd-hint"><kbd>V</kbd> freeze &nbsp; <kbd>B</kbd> blank &nbsp; <kbd>W</kbd> full &nbsp; <kbd>D</kbd> demo &nbsp; <kbd>N</kbd> annot &nbsp; <kbd>Shift</kbd>-<kbd>N</kbd> notes &nbsp; <kbd>Shift</kbd>-<kbd>E</kbd> export</span>
 </footer>
 <div id="psiINT-note-templates">
@@ -6527,9 +6535,7 @@ The last line is the type's quiet register: a definition standing over the claim
   <span class="goto-of"></span>
   <span class="goto-foot"><kbd>Enter</kbd> go · <kbd>Esc</kbd> cancel</span>
 </div>
-<div id="psiINT-blank-badge" class="cmd-badge hidden" role="status">BLANK<span> &middot; hit B to toggle</span></div>
 <button type="button" id="psiINT-fullscreen-hint" class="hidden">fullscreen<span> &middot; click anywhere, or hit W on this screen</span></button>
-<div id="psiINT-demo-badge" class="cmd-badge hidden" role="status">DEMO<span> &middot; hit D to pause it</span><button type="button" class="demo-btn" data-demo="switch" title="pick another window (Shift-D)">other window</button><button type="button" class="demo-btn" data-demo="end" title="stop the capture">end</button></div>
 <div id="psiINT-link-overlay" class="hidden" role="dialog" aria-label="Link address">
   <div id="psiINT-link-overlay-inner">
     <div id="psiINT-link-overlay-label"></div>

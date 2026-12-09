@@ -484,7 +484,9 @@ decision only worth offering while there is still something to lose.
 ## Failure modes – silence plus one badge, never a modal
 
 The badge is `#psiINT-souffleuse-badge`, a `.cmd-badge` painted as `PROMPTER · <text>`,
-and it appears only when something is degraded.
+and it appears only when something is degraded. It stands in the cockpit footer's
+status slot (`#psiINT-footer-status`) beside BLANK and DEMO, never over the notes
+or the card column.
 
 | case | behaviour | what the badge says |
 |---|---|---|
@@ -502,7 +504,7 @@ and it appears only when something is degraded.
 | no microphone | switch off | `no microphone` |
 | recognition ends six times in a minute | switch off; restarting it for the rest of the talk holds the microphone light on for nothing | `recognition keeps stopping` |
 | recognition loses the network, or errors | the ear restarts itself underneath the badge, and **the next final result it hears takes the badge down again** (`souffEarRecovered`) – a condition that passes must not leave its sentence standing over a working prompter | `speech recognition lost the network` / `… stopped with an error` |
-| server recognition instead of on-device | the quiet one: whatever is left when nothing louder stands | `server speech recognition` |
+| server recognition instead of on-device | the quiet one: whatever is left when nothing louder stands, and **said for six seconds, then faded** (`SOUFF_QUIET_MS`); said again only when its sentence changes or after the switch was off. The switch's title keeps the fact (“through Google”) | `server speech recognition` |
 
 **The badge needs a memory.** A status arrives on every tick, and a version that
 wrote the badge directly wiped a refused key's reason one message later – the

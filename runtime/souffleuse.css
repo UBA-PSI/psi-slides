@@ -40,10 +40,11 @@ body[data-mode=dark] #psiINT-speaker-footer #psiINT-souffleuse-btn:hover {
 }
 @keyframes souffleuse-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 /* Degraded states only - server recognition instead of on-device, a refused
-   key, a microphone that was denied. Stacked clear of BLANK and DEMO, which
-   own the two rows below it. */
-body[data-view=speaker] #psiINT-souffleuse-badge { bottom: 5.3rem; }
-body[data-view=speaker].blanked #psiINT-souffleuse-badge { bottom: 7.2rem; }
+   key, a microphone that was denied. It stands in the footer's status slot
+   beside BLANK and DEMO (speaker.css). Server recognition, the quiet one,
+   fades out after a few seconds (souffPaintBadge): .fading is the way out. */
+#psiINT-souffleuse-badge { transition: opacity 600ms ease; }
+#psiINT-souffleuse-badge.fading { opacity: 0; }
 
 /* ── the prompter's strip ─────────────────────────────────────────────
    One line in two homes, like the clock: over the bottom edge of the stage

@@ -563,7 +563,24 @@ body.preview-resizing #psiINT-preview-resizer::after { opacity: 1; }
 #psiINT-speaker-footer #psiINT-freeze-btn.no-peer { color: var(--ink-soft); }
 #psiINT-speaker-footer #psiINT-slug { color: var(--ink-soft); font-style: italic; }
 #psiINT-speaker-footer .spacer { flex: 1; }
-#psiINT-speaker-footer .kbd-hint { font-size: 10px; opacity: 0.7; }
+#psiINT-speaker-footer .kbd-hint { font-size: 10px; opacity: 0.7; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* The status slot: BLANK, DEMO and the prompter's badge stand here, in the
+   footer's own row. They used to float a few rem above the footer, in the
+   middle of the window, which is where the notes pane lies in the right-hand
+   layout and the card column in cue-card mode - a badge that stays up for
+   the whole of a blanked stretch or a demo stood over the notes the
+   lecturer was reading from. In the row they cover nothing; when the row
+   runs short the key crib gives way, not the badge. */
+#psiINT-speaker-footer #psiINT-footer-status {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+#psiINT-speaker-footer .cmd-badge { position: static; transform: none; flex: none; white-space: nowrap; padding: 0.22rem 0.75rem; }
+#psiINT-speaker-footer > button { flex-shrink: 0; white-space: nowrap; }
 #psiINT-speaker-footer kbd { padding: 0 3px; border: 1px solid var(--rule); background: oklch(0.96 0 0); color: var(--ink); font-family: var(--mono-font); font-size: 9px; }
 /* Footer buttons. These carry the three cockpit actions that are otherwise
    key-only – strip orientation, annotation export, and the help panel – so
