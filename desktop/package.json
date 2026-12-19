@@ -24,7 +24,7 @@
     "dotenv-cli": "^8.0.0",
     "electron": "^44.12.1",
     "electron-builder": "^26.0.0",
-    "playwright-core": "^1.65.2"
+    "playwright-core": "^1.66.0"
   },
   "build": {
     "appId": "de.uni-bamberg.psi.slides-builder",
